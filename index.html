@@ -1,1 +1,135 @@
-<h1>안녕하신지요 ㅎㅎ</h1>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로또 6/45 행운 번호 생성기 | Lotto Premium Generator</title>
+  <meta name="description" content="AI 스마트 알고리즘 및 행운 필터 기반의 로또 6/45 번호 추천 서비스">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+  
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-clover"></i></span>
+        <span class="logo-text">LOTTO <span class="highlight">PREMIUM</span></span>
+      </div>
+      <p class="subtitle">오늘의 특별한 행운을 담은 6개 번호를 추천해드립니다</p>
+    </header>
+
+    <!-- Main Generator Card -->
+    <section class="card generator-card">
+      <div class="mode-selector">
+        <button class="mode-btn active" data-mode="random">
+          <i class="fa-solid fa-dice"></i> 완전 랜덤
+        </button>
+        <button class="mode-btn" data-mode="lucky">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> 행운의 가중치
+        </button>
+        <button class="mode-btn" data-mode="custom">
+          <i class="fa-solid fa-sliders"></i> 고정수/제외수
+        </button>
+      </div>
+
+      <!-- Custom Options Panel (Hidden by default) -->
+      <div class="custom-options hidden" id="customOptions">
+        <div class="option-group">
+          <label><i class="fa-solid fa-circle-check"></i> 반드시 포함할 고정수 (최대 5개)</label>
+          <div class="number-selector" id="includeSelector"></div>
+        </div>
+        <div class="option-group">
+          <label><i class="fa-solid fa-circle-xmark"></i> 제외할 번호</label>
+          <div class="number-selector" id="excludeSelector"></div>
+        </div>
+      </div>
+
+      <!-- Lotto Display Section -->
+      <div class="display-section">
+        <div class="lotto-game-list" id="lottoGameList">
+          <!-- Default Empty State or 1 Game -->
+          <div class="lotto-game-row sample">
+            <span class="game-tag">A Game</span>
+            <div class="balls-container">
+              <div class="ball-placeholder">?</div>
+              <div class="ball-placeholder">?</div>
+              <div class="ball-placeholder">?</div>
+              <div class="ball-placeholder">?</div>
+              <div class="ball-placeholder">?</div>
+              <div class="ball-placeholder">?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="control-panel">
+        <div class="game-count-group">
+          <button class="count-btn active" data-count="1">1 게임</button>
+          <button class="count-btn" data-count="5">5 게임 (1 세트)</button>
+        </div>
+
+        <button class="btn btn-primary" id="generateBtn">
+          <i class="fa-solid fa-rotate"></i>
+          <span>번호 추첨하기</span>
+        </button>
+
+        <div class="utility-btns">
+          <button class="btn btn-secondary" id="copyBtn" title="복사하기">
+            <i class="fa-regular fa-copy"></i> 번호 복사
+          </button>
+          <button class="btn btn-secondary" id="saveBtn" title="보관함에 저장">
+            <i class="fa-regular fa-bookmark"></i> 결과 저장
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stat & Lucky Index Banner -->
+    <section class="luck-banner hidden" id="luckBanner">
+      <div class="luck-score-box">
+        <div class="score-circle">
+          <span id="luckScore">98</span><small>점</small>
+        </div>
+        <div class="score-info">
+          <h4>오늘의 조합 행운 지수</h4>
+          <p id="luckMessage">균형 잡힌 홀짝 비율과 최상의 합계 범위 조합입니다!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- History / Saved Section -->
+    <section class="card history-card">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> 저장된 행운의 번호</h3>
+        <button class="btn-text" id="clearHistoryBtn">전체 삭제</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="empty-msg">저장된 로또 번호가 없습니다. 추천 받은 후 저장해보세요!</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>본 로또 번호 추천 서비스는 재미용이며 실제 당첨을 보장하지 않습니다.</p>
+      <p>© 2026 Lotto Premium Generator. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">메시지가 표시됩니다.</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
