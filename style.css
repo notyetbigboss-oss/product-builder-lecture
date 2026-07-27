@@ -683,6 +683,17 @@ body {
   color: #ffc107;
 }
 
+/* Disqus Comments Section */
+.comments-card {
+  padding: 28px;
+  min-height: 250px;
+}
+
+#disqus_thread {
+  margin-top: 16px;
+}
+
+
 /* Responsive adjustments */
 @media (max-width: 520px) {
   .card {
