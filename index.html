@@ -120,10 +120,57 @@
       </div>
     </section>
 
+    <!-- Partnership / Contact Form Card (Formspree) -->
+    <section class="card contact-card" id="contactSection">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-handshake"></i> 제휴 및 비즈니스 문의</h3>
+      </div>
+      <p class="contact-desc">광고, 제휴, 데이터 제공 등 다양한 협업 문의를 보내주세요.</p>
+      
+      <form id="contactForm" action="https://formspree.io/f/xdaqyppj" method="POST" class="contact-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="contactName"><i class="fa-solid fa-user"></i> 담당자명 *</label>
+            <input type="text" id="contactName" name="name" placeholder="홍길동" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail"><i class="fa-solid fa-envelope"></i> 이메일 주소 *</label>
+            <input type="email" id="contactEmail" name="email" placeholder="example@domain.com" required>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="contactCompany"><i class="fa-solid fa-building"></i> 회사/소속명</label>
+            <input type="text" id="contactCompany" name="company" placeholder="주식회사 OOO">
+          </div>
+          <div class="form-group">
+            <label for="contactCategory"><i class="fa-solid fa-list-check"></i> 문의 유형</label>
+            <select id="contactCategory" name="category">
+              <option value="제휴/광고 문의">제휴 / 광고 문의</option>
+              <option value="서비스 도입 문의">서비스 도입 문의</option>
+              <option value="데이터/기술 문의">데이터 / 기술 문의</option>
+              <option value="기타 문의">기타 문의</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage"><i class="fa-solid fa-comment-dots"></i> 문의 내용 *</label>
+          <textarea id="contactMessage" name="message" rows="4" placeholder="제휴 내용 및 상세 문의 사항을 적어주세요." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary submit-contact-btn" id="contactSubmitBtn">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>문의 보내기</span>
+        </button>
+      </form>
+    </section>
+
     <!-- Footer -->
     <footer class="app-footer">
       <p>본 로또 번호 추천 서비스는 재미용이며 실제 당첨을 보장하지 않습니다.</p>
-      <p>© 2026 Lotto Premium Generator. All rights reserved.</p>
+      <p>© 2026 Lotto Premium Generator. All rights reserved. | <a href="#contactSection" class="footer-link">제휴 문의</a></p>
     </footer>
   </main>
 

@@ -328,6 +328,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Formspree Contact Form Submission
+  const contactForm = document.getElementById('contactForm');
+  const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(contactForm);
+      contactSubmitBtn.disabled = true;
+      contactSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 전송 중...';
+
+      try {
+        const response = await fetch('https://formspree.io/f/xdaqyppj', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          showToast('제휴 문의가 성공적으로 전송되었습니다!');
+          contactForm.reset();
+        } else {
+          const data = await response.json();
+          if (data.errors) {
+            showToast('전송 오류: ' + data.errors.map(err => err.message).join(', '));
+          } else {
+            showToast('전송 실패: 잠시 후 다시 시도해 주세요.');
+          }
+        }
+      } catch (error) {
+        showToast('네트워크 오류가 발생했습니다.');
+      } finally {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>문의 보내기</span>';
+      }
+    });
+  }
+
   // Toast Notification Helper
   function showToast(message) {
     toast.textContent = message;
@@ -337,3 +378,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2500);
   }
 });
+
