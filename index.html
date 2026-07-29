@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>로또 6/45 행운 번호 생성기 | Lotto Premium Generator</title>
-  <meta name="description" content="AI 스마트 알고리즘 및 행운 필터 기반의 로또 6/45 번호 추천 서비스">
+  <title>로또 6/45 행운 번호 생성기 & AI 판별 서비스 | Lotto Premium</title>
+  <meta name="description" content="AI 스마트 알고리즘 및 행운 필터 기반 로또 6/45 번호 추천, Teachable Machine 기반 강아지/고양이 이미지 분석, 통계 가이드 제공">
   
   <!-- Google AdSense Account Meta Tag -->
   <meta name="google-adsense-account" content="ca-pub-7782287446082927">
@@ -30,18 +30,41 @@
 <body>
   <div class="background-glow"></div>
   
+  <!-- Navigation Header -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <i class="fa-solid fa-clover logo-icon"></i>
+        <span>LOTTO <strong class="highlight">PREMIUM</strong></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#generatorSection"><i class="fa-solid fa-dice"></i> 번호추천</a></li>
+        <li><a href="#aiClassifierSection"><i class="fa-solid fa-paw"></i> AI판별기</a></li>
+        <li><a href="#guideSection"><i class="fa-solid fa-book-open"></i> 통계가이드</a></li>
+        <li><a href="#faqSection"><i class="fa-solid fa-circle-question"></i> FAQ</a></li>
+        <li><a href="#privacySection"><i class="fa-solid fa-user-shield"></i> 개인정보방침</a></li>
+        <li><a href="#contactSection"><i class="fa-solid fa-handshake"></i> 제휴문의</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <main class="app-container">
-    <!-- Header -->
+    <!-- Header Hero Banner -->
     <header class="app-header">
       <div class="logo">
         <span class="logo-icon"><i class="fa-solid fa-clover"></i></span>
         <span class="logo-text">LOTTO <span class="highlight">PREMIUM</span></span>
       </div>
-      <p class="subtitle">오늘의 특별한 행운을 담은 6개 번호를 추천해드립니다</p>
+      <h1 class="main-title">스마트 행운 번호 추천 & AI 이미지 판별 플랫폼</h1>
+      <p class="subtitle">통계적 알고리즘 기반의 로또 번호 추출과 딥러닝 AI 멀티 기능을 한곳에서 경험해보세요.</p>
     </header>
 
     <!-- Main Generator Card -->
-    <section class="card generator-card">
+    <section class="card generator-card" id="generatorSection">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> 로또 6/45 행운 번호 생성기</h2>
+      </div>
+      
       <div class="mode-selector">
         <button class="mode-btn active" data-mode="random">
           <i class="fa-solid fa-dice"></i> 완전 랜덤
@@ -123,7 +146,7 @@
     <!-- AI Dog & Cat Classifier Card -->
     <section class="card classifier-card" id="aiClassifierSection">
       <div class="card-header">
-        <h3><i class="fa-solid fa-paw"></i> 🐶🐱 AI 강아지 vs 고양이 판별기</h3>
+        <h2><i class="fa-solid fa-paw"></i> 🐶🐱 AI 강아지 vs 고양이 판별기</h2>
         <span class="badge-ai">Teachable Machine</span>
       </div>
       <p class="classifier-desc">사진을 업로드하면 AI 인공지능이 강아지인지 고양이인지 분석해드립니다!</p>
@@ -174,6 +197,33 @@
       </script>
     </div>
 
+    <!-- Lotto 6/45 Statistics & Knowledge Guide Section -->
+    <section class="card guide-card" id="guideSection">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-chart-line"></i> 로또 6/45 확률 통계 및 가이드</h2>
+      </div>
+      <div class="guide-content">
+        <article class="guide-item">
+          <h3><i class="fa-solid fa-square-poll-vertical"></i> 로또 6/45의 기본 당첨 구조</h3>
+          <p>로또 6/45는 1부터 45까지의 숫자 중 6개를 선택하여 일치하는 개수에 따라 순위가 결정되는 게임입니다. 1등 당첨 확률은 <strong>8,145,060분의 1</strong>로 매우 희박합니다.</p>
+        </article>
+
+        <article class="guide-item">
+          <h3><i class="fa-solid fa-lightbulb"></i> 통계학적 조합 분석 노하우</h3>
+          <ul>
+            <li><strong>홀수와 짝수의 균형 (Odd/Even Balance):</strong> 역대 당첨 번호 통계 분석 시, 6개의 번호 중 홀수와 짝수가 <strong>3:3</strong> 또는 <strong>2:4</strong>로 섞인 조합이 전체의 약 65% 이상을 차지합니다.</li>
+            <li><strong>총합의 평균 구간 (Sum Range):</strong> 6개 당첨 번호의 합계는 대부분 <strong>100에서 175 사이</strong>에 집중 분포됩니다.</li>
+            <li><strong>연속 번호 제한:</strong> 3개 이상의 연번(예: 12, 13, 14, 15)은 당첨 확률이 현저히 떨어지므로 조합 생성 시 지양하는 것이 좋습니다.</li>
+          </ul>
+        </article>
+
+        <article class="guide-item">
+          <h3><i class="fa-solid fa-brain"></i> AI 이미지 분석 기술의 이해</h3>
+          <p>본 서비스의 강아지/고양이 판별기는 Google Teachable Machine과 TensorFlow.js 합성곱 신경망(CNN) 기술을 활용하여, 업로드된 영상의 시각적 특징 피처(Pattern Feature)를 합성해 실시간 확률로 추론합니다.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- History / Saved Section -->
     <section class="card history-card">
       <div class="card-header">
@@ -185,10 +235,71 @@
       </div>
     </section>
 
+    <!-- FAQ Accordion Section -->
+    <section class="card faq-card" id="faqSection">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-circle-question"></i> 자주 묻는 질문 (FAQ)</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Q. 로또 번호 추출 알고리즘은 어떻게 작동하나요?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>로또 번호 생성기는 난수 생성기(PRNG)를 기반으로 고정수/제외수 필터 및 통계적 가중치 알고리즘을 조합하여 가장 균형 잡힌 6개의 번호를 산출합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Q. AI 이미지 판별 시 업로드한 사진이 서버에 저장되나요?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>아닙니다. 모든 AI 모델 연산은 이용자의 웹 브라우저(클라이언트 측 TensorFlow.js) 내부에서 직접 처리되므로 서버로 사진이 전송되거나 저장되지 않아 개인정보가 안전하게 보호됩니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Q. 추천받은 번호는 무료로 복사 및 저장이 가능한가요?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>네, 모든 기능은 100% 무료이며 제한 없이 텍스트 복사 및 로컬 저장소를 활용한 번호 보관이 가능합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparency Privacy Policy & Terms Section (Google AdSense Required) -->
+    <section class="card policy-card" id="privacySection">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-user-shield"></i> 개인정보처리방침 및 이용약관</h2>
+      </div>
+      <div class="policy-body">
+        <div class="policy-block">
+          <h3>1. 개인정보 수집 및 이용 목적</h3>
+          <p>Lotto Premium 서비스는 회원가입 없이 이용 가능한 무료 웹 서비스이며, 이용자의 별도 개인 식별 정보를 서버에 수집하거나 저장하지 않습니다. 번호 보관함 기능은 이용자 브라우저의 LocalStorage에만 저장됩니다.</p>
+        </div>
+
+        <div class="policy-block">
+          <h3>2. 쿠키(Cookie) 및 Google DART 쿠키 안내 (AdSense Policy)</h3>
+          <p>본 사이트는 사용자 맞춤형 광고 제공을 위해 Google AdSense를 이용합니다. Google을 포함한 제3자 제공업체는 쿠키를 사용하여 사용자의 이전 방문 기록을 바탕으로 광고를 게재합니다. Google의 DART 쿠키를 사용하면 Google 및 파트너가 본 사이트 및 인터넷의 다른 사이트 방문을 기반으로 맞춤 광고를 사용자에게 제공할 수 있습니다. 사용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤형 광고 수집을 거부할 수 있습니다.</p>
+        </div>
+
+        <div class="policy-block">
+          <h3>3. 서비스 면책 조항 (Disclaimer)</h3>
+          <p>본 사이트에서 제공하는 로또 번호 추첨 결과 및 행운 지수는 재미 및 참고용으로 제공되는 데이터이며, 실제 로또 1등 당첨을 보장하지 않습니다. 구매 결정에 대한 책임은 이용자 본인에게 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Partnership / Contact Form Card (Formspree) -->
     <section class="card contact-card" id="contactSection">
       <div class="card-header">
-        <h3><i class="fa-solid fa-handshake"></i> 제휴 및 비즈니스 문의</h3>
+        <h2><i class="fa-solid fa-handshake"></i> 제휴 및 비즈니스 문의</h2>
       </div>
       <p class="contact-desc">광고, 제휴, 데이터 제공 등 다양한 협업 문의를 보내주세요.</p>
       
@@ -235,7 +346,7 @@
     <!-- Disqus Comments Section -->
     <section class="card comments-card" id="commentsSection">
       <div class="card-header">
-        <h3><i class="fa-solid fa-comments"></i> 방문자 댓글 & 후기</h3>
+        <h2><i class="fa-solid fa-comments"></i> 방문자 댓글 & 후기</h2>
       </div>
       <div id="disqus_thread"></div>
       <script>
@@ -260,8 +371,8 @@
 
     <!-- Footer -->
     <footer class="app-footer">
-      <p>본 로또 번호 추천 서비스는 재미용이며 실제 당첨을 보장하지 않습니다.</p>
-      <p>© 2026 Lotto Premium Generator. All rights reserved. | <a href="#contactSection" class="footer-link">제휴 문의</a></p>
+      <p>본 로또 번호 추천 및 AI 판별 서비스는 재미 및 참고용이며 실제 당첨을 보장하지 않습니다.</p>
+      <p>© 2026 Lotto Premium Generator. All rights reserved. | <a href="#privacySection" class="footer-link">개인정보처리방침</a> | <a href="#contactSection" class="footer-link">제휴 문의</a></p>
     </footer>
   </main>
 

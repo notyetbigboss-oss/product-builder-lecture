@@ -69,6 +69,16 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('저장 기록이 전체 삭제되었습니다.');
   });
 
+  // FAQ Accordion Toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
   // Helper: Get Ball Range CSS Class
   function getBallClass(num) {
     if (num <= 10) return 'ball-range-1'; // Yellow/Gold
