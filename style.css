@@ -693,6 +693,205 @@ body {
   margin-top: 16px;
 }
 
+/* AI Dog & Cat Classifier Card */
+.classifier-card {
+  padding: 28px;
+}
+
+.badge-ai {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+.classifier-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.upload-dropzone {
+  position: relative;
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--radius-md);
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+  border-color: var(--accent-gold);
+  background: rgba(255, 183, 3, 0.05);
+}
+
+.file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropzone-content.hidden {
+  display: none;
+}
+
+.upload-icon {
+  font-size: 2.2rem;
+  color: var(--accent-gold);
+}
+
+.dropzone-content p {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.file-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.image-preview {
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.image-preview.hidden {
+  display: none;
+}
+
+.classifier-actions {
+  margin-top: 16px;
+}
+
+.classify-btn {
+  width: 100%;
+}
+
+.classify-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.classifier-result {
+  margin-top: 24px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+.classifier-result.hidden {
+  display: none;
+}
+
+.result-top-badge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.result-emoji {
+  font-size: 2.4rem;
+  background: rgba(255, 255, 255, 0.06);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.result-text-group h4 {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.result-text-group p {
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.prediction-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pred-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pred-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.pred-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.pred-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pred-bar-fill.dog {
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+}
+
+.pred-bar-fill.cat {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+}
+
+.pred-bar-fill.other {
+  background: linear-gradient(135deg, #06d6a0, #059669);
+}
+
+
 
 /* Responsive adjustments */
 @media (max-width: 520px) {

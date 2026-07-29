@@ -369,6 +369,145 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Teachable Machine AI Dog & Cat Classifier Logic
+  const MODEL_URL = 'https://teachablemachine.withgoogle.com/models/C5zkwtEnq/';
+  let tmModel = null;
+
+  const imageInput = document.getElementById('imageInput');
+  const dropzone = document.getElementById('dropzone');
+  const dropzoneContent = document.getElementById('dropzoneContent');
+  const imagePreview = document.getElementById('imagePreview');
+  const classifyBtn = document.getElementById('classifyBtn');
+  const classifierResult = document.getElementById('classifierResult');
+  const resultEmoji = document.getElementById('resultEmoji');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultConfidence = document.getElementById('resultConfidence');
+  const predictionBars = document.getElementById('predictionBars');
+
+  // Handle File Input Change & Drag-and-Drop
+  if (imageInput && dropzone) {
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) handleImageFile(file);
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('dragover');
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        handleImageFile(file);
+      }
+    });
+  }
+
+  function handleImageFile(file) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      imagePreview.src = e.target.result;
+      imagePreview.classList.remove('hidden');
+      dropzoneContent.classList.add('hidden');
+      classifyBtn.disabled = false;
+      classifierResult.classList.add('hidden');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Load Model & Classify
+  if (classifyBtn) {
+    classifyBtn.addEventListener('click', async () => {
+      if (!imagePreview.src || imagePreview.classList.contains('hidden')) {
+        showToast('먼저 분석할 이미지 파일을 선택해 주세요!');
+        return;
+      }
+
+      classifyBtn.disabled = true;
+      classifyBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> AI 모델 로딩 및 분석 중...';
+
+      try {
+        if (!tmModel) {
+          const modelURL = MODEL_URL + 'model.json';
+          const metadataURL = MODEL_URL + 'metadata.json';
+          tmModel = await tmImage.load(modelURL, metadataURL);
+        }
+
+        const predictions = await tmModel.predict(imagePreview);
+        displayClassificationResults(predictions);
+      } catch (err) {
+        console.error('AI Classification Error:', err);
+        showToast('AI 이미지 분석 중 오류가 발생했습니다.');
+      } finally {
+        classifyBtn.disabled = false;
+        classifyBtn.innerHTML = '<i class="fa-solid fa-microchip"></i> <span>AI 이미지 분석하기</span>';
+      }
+    });
+  }
+
+  function displayClassificationResults(predictions) {
+    // Sort predictions by probability (highest first)
+    const sorted = [...predictions].sort((a, b) => b.probability - a.probability);
+    const topPred = sorted[0];
+    const topPercentage = Math.round(topPred.probability * 100);
+
+    // Identify top label & emoji
+    const classNameLower = topPred.className.toLowerCase();
+    let emoji = '🐾';
+    if (classNameLower.includes('dog') || classNameLower.includes('강아지') || classNameLower.includes('개')) {
+      emoji = '🐶';
+    } else if (classNameLower.includes('cat') || classNameLower.includes('고양이')) {
+      emoji = '🐱';
+    }
+
+    resultEmoji.textContent = emoji;
+    resultTitle.textContent = `${topPred.className}(으)로 분석되었습니다!`;
+    resultConfidence.textContent = `AI 확신도: ${topPercentage}%`;
+
+    // Clear and build prediction progress bars
+    predictionBars.innerHTML = '';
+    sorted.forEach(pred => {
+      const percentage = Math.round(pred.probability * 100);
+      const row = document.createElement('div');
+      row.className = 'pred-row';
+
+      const labelLower = pred.className.toLowerCase();
+      let colorClass = 'other';
+      if (labelLower.includes('dog') || labelLower.includes('강아지') || labelLower.includes('개')) {
+        colorClass = 'dog';
+      } else if (labelLower.includes('cat') || labelLower.includes('고양이')) {
+        colorClass = 'cat';
+      }
+
+      row.innerHTML = `
+        <div class="pred-info">
+          <span>${pred.className}</span>
+          <span>${percentage}%</span>
+        </div>
+        <div class="pred-bar-bg">
+          <div class="pred-bar-fill ${colorClass}" style="width: 0%"></div>
+        </div>
+      `;
+
+      predictionBars.appendChild(row);
+
+      // Trigger width animation
+      setTimeout(() => {
+        const fill = row.querySelector('.pred-bar-fill');
+        if (fill) fill.style.width = `${percentage}%`;
+      }, 50);
+    });
+
+    classifierResult.classList.remove('hidden');
+  }
+
   // Toast Notification Helper
   function showToast(message) {
     toast.textContent = message;
@@ -378,4 +517,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2500);
   }
 });
+
 
